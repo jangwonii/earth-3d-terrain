@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>지구 지형 관측기</title>
+  <style>
+<!-- STYLE -->
+  </style>
+</head>
+<body>
+  <main>
+    <header class="heading">
+      <div>
+        <p class="eyebrow">EARTH TOPOGRAPHY</p>
+        <h1>지구 지형 관측기</h1>
+      </div>
+      <p class="source">고도 데이터 <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">NOAA ETOPO 2022 ↗</a></p>
+    </header>
+    <div class="workspace">
+      <section class="stage" aria-label="3D 지구">
+        <canvas id="globe" aria-label="회전하는 지구의 3D 지형"></canvas>
+        <p id="status" class="status" role="status">전 지구 고도 격자를 불러오는 중…</p>
+        <div class="stage-top">
+          <span id="motion-label" class="state"><i></i> 자전 중</span>
+          <div class="places" aria-label="관측 위치">
+            <button type="button" data-place="asia" aria-pressed="true">아시아</button>
+            <button type="button" data-place="america" aria-pressed="false">아메리카</button>
+            <button type="button" data-place="ocean" aria-pressed="false">태평양</button>
+          </div>
+        </div>
+        <div class="stage-bottom">
+          <span>드래그로 회전 · 스크롤로 확대 · 클릭으로 고도 확인</span>
+          <output id="point" aria-live="polite">지점을 클릭해 보세요</output>
+        </div>
+      </section>
+      <aside class="sidebar" aria-label="모델 조작">
+        <div class="panel controls">
+          <h2>관측 설정</h2>
+          <div class="control-row">
+            <button type="button" id="rotation" aria-pressed="true"><span id="rotation-icon" aria-hidden="true">Ⅱ</span> <span id="rotation-text">자전 일시정지</span></button>
+            <button type="button" id="reset">초기화</button>
+          </div>
+          <div class="range">
+            <div><label for="relief">지형 과장</label><output id="relief-value" for="relief">55×</output></div>
+            <input id="relief" type="range" min="0" max="100" step="1" value="55">
+            <div class="ends"><span>0×</span><span>100×</span></div>
+          </div>
+          <div class="range">
+            <div><label for="azimuth">태양 방위각</label><output id="azimuth-value" for="azimuth">−50°</output></div>
+            <input id="azimuth" type="range" min="-180" max="180" step="1" value="-50">
+            <div class="ends"><span>−180°</span><span>180°</span></div>
+          </div>
+          <div class="toggle-row">
+            <label for="animate-light">태양 이동</label>
+            <input class="toggle" id="animate-light" type="checkbox" checked>
+          </div>
+        </div>
+        <div class="panel legend">
+          <h2>고도 및 해저 수심</h2>
+          <div class="scale" aria-hidden="true"></div>
+          <div class="ends"><span>−10 km</span><span>0</span><span>+8 km</span></div>
+          <p>전 지구 0.25° 격자 · 해수면 기준</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <script id="dem" type="application/octet-stream"><!-- ELEVATION --></script>
+  <script>
+<!-- APP -->
+  </script>
+</body>
+</html>
