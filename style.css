@@ -18,7 +18,7 @@ main { max-width: 1450px; margin: auto; padding: 28px clamp(14px, 3.4vw, 50px) 3
 }
 h1 { font-size: clamp(27px, 3.5vw, 40px); line-height: 1.15; letter-spacing: -.035em; margin: 0; font-weight: 680; }
 .source { margin: 0 0 4px; font-size: 12px; color: var(--muted); }
-.source a { margin-left: 8px; color: #cae9ee; text-underline-offset: 3px; }
+.source a { margin-left: 8px; color: #415d50; text-underline-offset: 3px; }
 .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 266px; gap: 16px; }
 .stage {
   position: relative;
